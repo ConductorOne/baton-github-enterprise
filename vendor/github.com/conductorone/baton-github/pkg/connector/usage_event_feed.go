@@ -13,7 +13,7 @@ import (
 	v2 "github.com/conductorone/baton-sdk/pb/c1/connector/v2"
 	"github.com/conductorone/baton-sdk/pkg/annotations"
 	"github.com/conductorone/baton-sdk/pkg/pagination"
-	"github.com/google/go-github/v69/github"
+	"github.com/google/go-github/v93/github"
 	"go.uber.org/zap"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -148,12 +148,12 @@ func (f *usageEventFeed) ListEvents(
 		orgName := cursor.Orgs[cursor.OrgIndex]
 
 		opts := &github.GetAuditLogOptions{
-			Order: github.Ptr("desc"),
+			Order: new("desc"),
 			// "web" excludes raw git-protocol events (push/fetch/clone),
 			// which dominate audit-log volume without losing members who are
 			// otherwise covered by their web/API activity.
-			Include: github.Ptr("web"),
-			Phrase:  github.Ptr(sincePhrase),
+			Include: new("web"),
+			Phrase:  new(sincePhrase),
 			ListCursorOptions: github.ListCursorOptions{
 				PerPage: maxPageSize,
 			},
@@ -320,6 +320,7 @@ func usageEventFromAuditEntry(entry *github.AuditEntry) (*v2.Event, bool) {
 		OccurredAt: timestamppb.New(ts),
 		Event: &v2.Event_UsageEvent{
 			UsageEvent: &v2.UsageEvent{
+				TargetKind: v2.UsageEvent_TARGET_KIND_APP_ACCESS,
 				TargetResource: &v2.Resource{
 					Id: &v2.ResourceId{
 						ResourceType: resourceTypeUsageApp.Id,

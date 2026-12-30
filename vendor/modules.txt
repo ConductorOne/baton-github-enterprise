@@ -290,8 +290,8 @@ github.com/cockroachdb/swiss
 # github.com/cockroachdb/tokenbucket v0.0.0-20250429170803-42689b6311bb
 ## explicit; go 1.19
 github.com/cockroachdb/tokenbucket
-# github.com/conductorone/baton-github v0.5.5
-## explicit; go 1.27.3
+# github.com/conductorone/baton-github v0.5.7
+## explicit; go 1.27.5
 github.com/conductorone/baton-github/pkg/config
 github.com/conductorone/baton-github/pkg/connector
 github.com/conductorone/baton-github/pkg/customclient
@@ -450,11 +450,11 @@ github.com/golang/protobuf/proto
 # github.com/golang/snappy v1.0.0
 ## explicit
 github.com/golang/snappy
-# github.com/google/go-github/v69 v69.2.0
-## explicit; go 1.22.0
-github.com/google/go-github/v69/github
-# github.com/google/go-querystring v1.1.0
-## explicit; go 1.10
+# github.com/google/go-github/v93 v93.0.0
+## explicit; go 1.26.0
+github.com/google/go-github/v93/github
+# github.com/google/go-querystring v1.2.0
+## explicit; go 1.13
 github.com/google/go-querystring/query
 # github.com/google/uuid v1.6.0
 ## explicit
